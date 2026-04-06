@@ -2,26 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Design Tokens ─────────────────────────────────────────── */
+/* Iron law: if --rust appears more than 3 times on screen simultaneously, remove one instance */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --void:        #080807;
+  --linen:       #ede8df;
+  --ink:         #1c1b18;
+  --rust:        #c4622d;
+  --ash:         #6b6860;
+  --canvas-fill: rgba(237, 232, 223, 0.04);
+  --font-serif:  var(--font-cormorant);
+  --font-mono:   var(--font-dm-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Base Reset ───────────────────────────────────────────── */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    cursor: none;
+  }
+
+  body {
+    background-color: var(--void);
+    color: var(--linen);
+    font-family: var(--font-serif);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Typography ─────────────────────────────────────────── */
+
+  .headline {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(2.8rem, 7vw, 6.5rem);
+    letter-spacing: 0.42em;
+    margin: 0;
+  }
+
+  /* GSAP targets .letter and .stat by name — must be global, not CSS Module scoped */
+  .letter {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-text {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* ── Film Grain Overlay ────────────────────────────────────── */
+/* Cannot live in CSS Modules — must be globally scoped        */
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+#noise {
+  position: fixed;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
 }

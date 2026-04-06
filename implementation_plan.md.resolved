@@ -1,0 +1,82 @@
+# Niladri Canvas Hero Section
+
+Implementation plan for the cinematic hero section of "Niladri Canvas", leveraging Next.js 14, React 18, Three.js, WebGL/GLSL, GSAP, Framer Motion, and Lenis for smooth scrolling, adhering to the provided design guidelines and constraints.
+
+## User Review Required
+
+> [!WARNING]  
+> Please review the dependencies and the project structure before I proceed with the initialization and code generation. We will use Next.js 14, `sass`, `three`, `@react-three/fiber`, `@react-three/drei`, `gsap`, `framer-motion`, and `@studio-freight/lenis`. Wait, the user specified Framer Motion 11 and GSAP 3.12. Is `npm install` fine for these? Let me know if you would like me to lock to specific versions.
+
+## Proposed Changes
+
+### Project Initialization
+
+Run `npx create-next-app@14 ./ --typescript --tailwind --eslint --app --src-dir=false --import-alias="@/*"` in the workspace.
+Install required packages: `npm i sass three @react-three/fiber @react-three/drei gsap framer-motion @studio-freight/lenis`
+
+---
+
+### Core Structure and Styling
+
+#### [NEW] styles/tokens.scss
+SCSS design tokens (`--void`, `--linen`, `--ink`, `--rust`, `--ash`).
+
+#### [MODIFY] app/globals.css
+CSS resets, Tailwind injection, and importing tokens. Removing Tailwind base colors/typographies explicitly since Tailwind is for layout/spacing only.
+
+#### [NEW] styles/hero.module.scss
+SCSS modules for hero specific styling, `.custom-cursor`, `.rule`, `.stat`, `.letter`.
+
+#### [MODIFY] app/layout.tsx
+Remove default `next/font/google` and inject `Cormorant_Garamond` and `DM_Mono`.
+Add the `LenisProvider` logic inside or wrap the children with it.
+
+#### [MODIFY] app/page.tsx
+Render the `<HeroSection />` exclusively.
+
+---
+
+### Components
+
+#### [NEW] components/HeroSection.tsx
+Client component that orchestrates `useScroll`, `useSpring`, `useTransform` from Framer Motion alongside the GSAP timeline for the Intro. Sets up the pinned ScrollTrigger area.
+
+#### [NEW] components/WebGLCanvas.tsx
+Renders the `@react-three/fiber` Canvas. Includes the `ShaderPlane`, `OrganicBlob`, and the `FloatingParticleField`.
+
+#### [NEW] components/ShaderPlane.tsx
+The WebGL mesh spanning the viewport background with custom distortion shaders. Feed the `uScrollProgress`, `uTime`, and `uMouse`.
+
+#### [NEW] shaders/distortion.vert & shaders/distortion.frag
+Raw WebGL shaders provided in the prompt.
+
+#### [NEW] components/NoiseCanvas.tsx
+A purely JS canvas 2D based noise overlay to give the film grain.
+
+#### [NEW] components/CustomCursor.tsx
+GSAP or rAF based custom cursor with difference mix blending.
+
+#### [NEW] components/StatsBar.tsx
+Displays the bottom stats with a custom rAF based counter hook.
+
+#### [NEW] components/Headline.tsx
+The Framer Motion / GSAP controlled split letter headline.
+
+## Open Questions
+
+> [!IMPORTANT]
+> - Do you want me to spin up the local development server once the setup is complete to verify visually?
+> - Let me know if I should proceed with creating the Next.js app and the aforementioned files.
+
+## Verification Plan
+
+### Automated Tests
+- Type checking with `tsc --noEmit`.
+- Verify no ESLint errors.
+- Ensure production build passes (`npm run build`).
+
+### Manual Verification
+- Start `npm run dev`.
+- Verify the WebGL shader rendering.
+- Verify GSAP scroll triggers and intro timeline are functioning smoothly.
+- Test scroll damping and performance.

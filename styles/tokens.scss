@@ -1,0 +1,11 @@
+// Niladri Canvas — SCSS Design Tokens
+// Iron law: if --rust appears more than 3 times on screen simultaneously, remove one instance.
+// These are SCSS variables for use inside .module.scss files.
+// CSS custom properties are defined in app/globals.css for runtime access.
+
+$void:        #080807;
+$linen:       #ede8df;
+$ink:         #1c1b18;
+$rust:        #c4622d;
+$ash:         #6b6860;
+$canvas-fill: rgba(237, 232, 223, 0.04);
