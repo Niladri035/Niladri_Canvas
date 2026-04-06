@@ -8,10 +8,9 @@ export default function Particles({ openProgress }: { openProgress: number }) {
   const pointsRef = useRef<THREE.Points>(null!)
   const count = 200
 
-  const [positions, velocities, ages] = useMemo(() => {
+  const [positions, velocities] = useMemo(() => {
     const pos = new Float32Array(count * 3)
     const vel = new Float32Array(count * 3)
-    const age = new Float32Array(count)
 
     for (let i = 0; i < count; i++) {
         // Initial state at center, but we'll manage their movement in useFrame
@@ -22,13 +21,11 @@ export default function Particles({ openProgress }: { openProgress: number }) {
         vel[i * 3] = (Math.random() - 0.5) * 0.008
         vel[i * 3 + 1] = 0.002 + Math.random() * 0.005
         vel[i * 3 + 2] = (Math.random() - 0.5) * 0.008
-
-        age[i] = Math.random() // Start offset
     }
-    return [pos, vel, age]
+    return [pos, vel]
   }, [])
 
-  useFrame((state, delta) => {
+  useFrame(() => {
     if (!pointsRef.current || openProgress < 0.6) return
     const posAttr = pointsRef.current.geometry.attributes.position
     

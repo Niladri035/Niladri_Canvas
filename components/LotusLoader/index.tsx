@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect, useState, useMemo } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useState } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
 import { motion, AnimatePresence } from 'framer-motion'
 import { gsap } from 'gsap'
-import * as THREE from 'three'
 import LotusFlower from './LotusFlower'
 import WaterSurface from './WaterSurface'
 import Particles from './Particles'
@@ -43,21 +42,21 @@ export default function LotusLoader({ onComplete }: { onComplete: () => void }) 
     tl.to(progress, {
       outer: 1,
       duration: 1.8,
-      onUpdate: () => setProgress({ ...progress })
+      onUpdate: () => setProgress(p => ({ ...p }))
     }, 0)
 
     // Phase 3: Middle ring opens (1.6s)
     tl.to(progress, {
       middle: 1,
       duration: 1.6,
-      onUpdate: () => setProgress({ ...progress })
+      onUpdate: () => setProgress(p => ({ ...p }))
     }, 0.8)
 
     // Phase 4: Inner ring opens (1.2s)
     tl.to(progress, {
       inner: 1,
       duration: 1.2,
-      onUpdate: () => setProgress({ ...progress })
+      onUpdate: () => setProgress(p => ({ ...p }))
     }, 1.6)
 
     // Phase 5: Stamens rise
@@ -65,7 +64,7 @@ export default function LotusLoader({ onComplete }: { onComplete: () => void }) 
         stamens: 1,
         duration: 0.6,
         ease: 'expo.out',
-        onUpdate: () => setProgress({ ...progress })
+        onUpdate: () => setProgress(p => ({ ...p }))
     }, 2.4)
     // Fade in typography after 500ms
     const timer1 = setTimeout(() => setShowTypography(true), 500)
@@ -83,7 +82,7 @@ export default function LotusLoader({ onComplete }: { onComplete: () => void }) 
       clearTimeout(timer2)
       clearTimeout(timer3)
     }
-  }, [onComplete])
+  }, [onComplete, progress])
 
   return (
     <AnimatePresence>
