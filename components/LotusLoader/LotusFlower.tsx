@@ -1,9 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState, useEffect } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { gsap } from 'gsap'
 import Petal from './Petal'
 
 interface LotusFlowerProps {

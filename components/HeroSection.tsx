@@ -20,7 +20,6 @@ const WebGLCanvas = dynamic(() => import('@/components/WebGLCanvas'), { ssr: fal
 export default function HeroSection() {
   const containerRef  = useRef<HTMLDivElement>(null)
   const heroRef       = useRef<HTMLElement>(null)
-  const ruleRef       = useRef<HTMLDivElement>(null)
   const visualRef     = useRef<HTMLDivElement>(null)
 
   // Track hydration for safety
